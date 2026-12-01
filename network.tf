@@ -17,6 +17,12 @@ variable "subnets_map" {
   }
 }
 
+variable "vnet_location" {
+  description = "Region wspólnej sieci; swedencentral, bo we francecentral subskrypcja nie ma dostępnych rozmiarów VM (B-series NotAvailableForSubscription, v7 z limitem 0)"
+  type        = string
+  default     = "swedencentral"
+}
+
 variable "default_outbound_access_enabled" {
   description = <<-EOT
   Domyślny dostęp wychodzący do internetu z podsieci (bez NAT Gateway).
@@ -29,7 +35,7 @@ variable "default_outbound_access_enabled" {
 resource "azurerm_virtual_network" "common" {
   name                = local.common.vnet
   address_space       = var.vnet_address_space
-  location            = azurerm_resource_group.common["common"].location
+  location            = var.vnet_location
   resource_group_name = azurerm_resource_group.common["common"].name
 
   tags = local.project_tags
