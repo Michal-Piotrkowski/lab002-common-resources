@@ -4,7 +4,7 @@
 resource "azurerm_shared_image_gallery" "common" {
   name                = local.common.gallery # tylko litery, cyfry, _ i .
   resource_group_name = azurerm_resource_group.common["common"].name
-  location            = azurerm_resource_group.common["common"].location
+  location            = azurerm_virtual_network.common.location
   description         = "Galeria obrazów VM dla labów ${local.year}"
 
   # Direct shared gallery (podgląd): uprawnienia "Groups" ustawia się tylko przy tworzeniu galerii,
@@ -23,7 +23,7 @@ resource "azurerm_shared_image" "base" {
   name                = local.common.image_base
   gallery_name        = azurerm_shared_image_gallery.common.name
   resource_group_name = azurerm_resource_group.common["common"].name
-  location            = azurerm_resource_group.common["common"].location
+  location            = azurerm_virtual_network.common.location
   os_type             = "Linux"
   hyper_v_generation  = "V2" # jak obraz źródłowy Packera (Debian 13, generacja 2)
 
